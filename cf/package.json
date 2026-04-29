@@ -1,0 +1,40 @@
+{
+  "name": "omdb-api-manager-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker version of an OMDb multi-key API manager.",
+  "scripts": {
+    "test": "node --test",
+    "dev": "npx wrangler@latest dev",
+    "deploy": "npx wrangler@latest deploy",
+    "tail": "npx wrangler@latest tail",
+    "kv:create": "npx wrangler@latest kv namespace create omdbapi_proxy_stats --binding STATS_KV --update-config",
+    "kv:create-preview": "npx wrangler@latest kv namespace create omdbapi_proxy_stats --preview --binding STATS_KV --update-config"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "cloudflare-worker",
+    "omdb",
+    "api-proxy"
+  ],
+  "cloudflare": {
+    "bindings": {
+      "CLIENT_KEYS": {
+        "description": "Client access keys for callers. Supports newline, comma, or space separated values."
+      },
+      "OMDB_KEYS": {
+        "description": "Upstream OMDb API key pool. Supports newline, comma, or space separated values. Do not commit real keys."
+      },
+      "ADMIN_KEY": {
+        "description": "Admin API key for /admin/stats and /admin/reload."
+      },
+      "STATS_KV": {
+        "description": "Optional KV namespace binding. When configured, /metrics request counters are persisted."
+      }
+    }
+  },
+  "license": "MIT"
+}
